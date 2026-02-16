@@ -6,180 +6,167 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <title>Mpuza UI</title>
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-    }
-    @media (max-width: 640px) {
-      body {
-        font-size: 14px;
-      }
-    }
-    .mobile-menu {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease-in-out;
-    }
-    .mobile-menu.active {
-      max-height: 500px;
-    }
+    * { -webkit-tap-highlight-color: transparent; }
+    @media (max-width: 640px) { body { font-size: 14px; } }
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height .3s ease-in-out; }
+    .mobile-menu.active { max-height: 500px; }
   </style>
 </head>
 
 <body class="bg-slate-100">
-<!-- TOP BAR -->
-<div class="w-full bg-[rgb(163,55,6)] text-white">
-  <div class="px-3 sm:px-5 py-3 sm:h-[50px] flex items-center justify-between">
 
-    <!-- LEFT: Logo -->
-    <div class="flex items-center gap-3">
-      <button id="menu-toggle" class="lg:hidden flex flex-col items-center gap-1.5 cursor-pointer p-1">
-        <span class="block w-6 h-0.5 bg-white transition-all"></span>
-        <span class="block w-6 h-0.5 bg-white transition-all"></span>
-        <span class="block w-6 h-0.5 bg-white transition-all"></span>
-      </button>
-      <h3 class="text-lg sm:text-[20px] font-extrabold">Mpuza</h3>
-    </div>
+  <!-- TOP BAR -->
+  <div class="w-full bg-[rgb(163,55,6)] text-white">
+    <div class="px-3 sm:px-5 py-3 sm:h-[50px] flex items-center justify-between">
 
-    <!-- MIDDLE: Menu icons (hidden on mobile) -->
-    <div class="hidden lg:flex items-center gap-4 lg:gap-10 lg:gap-x-20">
+      <!-- LEFT: Logo + hamburger -->
+      <div class="flex items-center gap-3">
+        <button id="menu-toggle"
+                class="lg:hidden flex flex-col items-center gap-1.5 cursor-pointer p-1"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                aria-label="Toggle menu">
+          <span class="block w-6 h-0.5 bg-white transition-all"></span>
+          <span class="block w-6 h-0.5 bg-white transition-all"></span>
+          <span class="block w-6 h-0.5 bg-white transition-all"></span>
+        </button>
+        <h3 class="text-lg sm:text-[20px] font-extrabold">Mpuza</h3>
+      </div>
 
-      <!-- Item -->
-      <a href="#" class="relative flex flex-col items-center text-xs hover:opacity-80 transition">
-        <span class="absolute right-1 h-[17px] w-[17px] rounded-full bg-[rgb(7,126,173)] text-[10px] grid place-items-center">
-          10
-        </span>
-        <img class="h-[28px] w-[28px]" src="icons/group.svg" alt="My network">
-        <span class="mt-1">My network</span>
-      </a>
+      <!-- MIDDLE: Menu icons (hidden on mobile) -->
+      <div class="hidden lg:flex items-center gap-4 lg:gap-x-20">
 
-      <a href="#" class="relative flex flex-col items-center text-xs hover:opacity-80 transition">
-        <span class="absolute right-1 h-[17px] w-[17px] rounded-full bg-[rgb(7,126,173)] text-[10px] grid place-items-center">
-          8
-        </span>
-        <img class="h-[28px] w-[28px]" src="icons/course.svg" alt="My courses">
-        <span class="mt-1">My courses</span>
-      </a>
+        <a href="#" class="relative flex flex-col items-center text-xs hover:opacity-80 transition">
+          <span class="absolute right-1 h-[17px] w-[17px] rounded-full bg-[rgb(7,126,173)] text-[10px] grid place-items-center">10</span>
+          <img class="h-[28px] w-[28px]" src="icons/group.svg" alt="My network">
+          <span class="mt-1">My network</span>
+        </a>
 
-      <a href="#" class="relative flex flex-col items-center text-xs hover:opacity-80 transition">
-        <span class="absolute right-1 h-[17px] w-[17px] rounded-full bg-[rgb(7,126,173)] text-[10px] grid place-items-center">
-          4
-        </span>
-        <img class="h-[28px] w-[28px]" src="icons/notification.svg" alt="Notifications">
-        <span class="mt-1">Notifications</span>
-      </a>
+        <a href="#" class="relative flex flex-col items-center text-xs hover:opacity-80 transition">
+          <span class="absolute right-1 h-[17px] w-[17px] rounded-full bg-[rgb(7,126,173)] text-[10px] grid place-items-center">8</span>
+          <img class="h-[28px] w-[28px]" src="icons/course.svg" alt="My courses">
+          <span class="mt-1">My courses</span>
+        </a>
 
-      <a href="#" class="relative flex flex-col items-center text-xs hover:opacity-80 transition">
-        <span class="absolute right-1 h-[17px] w-[17px] rounded-full bg-[rgb(7,126,173)] text-[10px] grid place-items-center">
-          5
-        </span>
-        <img class="h-[28px] w-[28px]" src="icons/tie.svg" alt="Job alerts">
-        <span class="mt-1">Job alerts</span>
-      </a>
+        <a href="#" class="relative flex flex-col items-center text-xs hover:opacity-80 transition">
+          <span class="absolute right-1 h-[17px] w-[17px] rounded-full bg-[rgb(7,126,173)] text-[10px] grid place-items-center">4</span>
+          <img class="h-[28px] w-[28px]" src="icons/notification.svg" alt="Notifications">
+          <span class="mt-1">Notifications</span>
+        </a>
 
-    </div>
+        <a href="#" class="relative flex flex-col items-center text-xs hover:opacity-80 transition">
+          <span class="absolute right-1 h-[17px] w-[17px] rounded-full bg-[rgb(7,126,173)] text-[10px] grid place-items-center">5</span>
+          <img class="h-[28px] w-[28px]" src="icons/tie.svg" alt="Job alerts">
+          <span class="mt-1">Job alerts</span>
+        </a>
 
-    <!-- RIGHT: Search + Profile + Button + Switch -->
-    <div class="flex items-center gap-2 sm:gap-3">
+      </div>
 
-      <!-- Search (hidden on mobile) -->
-      <div class="relative hidden sm:block">
-        <img class="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-5 sm:w-5 opacity-90"
-             src="icons/search.svg" alt="">
+      <!-- RIGHT: Search + Profile + Button + Switch -->
+      <div class="flex items-center gap-2 sm:gap-3">
+
+        <!-- Search (hidden on mobile) -->
+        <div class="relative hidden sm:block">
+          <img class="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-5 sm:w-5 opacity-90"
+               src="icons/search.svg" alt="">
+          <input
+            type="search"
+            class="h-8 sm:h-9 w-32 sm:w-[200px] rounded-md bg-white text-slate-900 pl-7 sm:pl-9 pr-2 sm:pr-3 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-[rgb(7,126,173)]"
+            placeholder="Search..."
+          />
+        </div>
+
+        <!-- Profile -->
+        <div class="flex items-center gap-1 sm:gap-2">
+          <img class="h-6 sm:h-[30px] w-6 sm:w-[30px]" src="icons/gg--profile.svg" alt="Profile">
+          <select id="profile-select" class="hidden sm:block bg-transparent text-white text-sm outline-none">
+            <option value="profile">Me</option>
+          </select>
+        </div>
+
+        <!-- Button (hidden on small screens) -->
         <input
-          type="search"
-          class="h-8 sm:h-9 w-32 sm:w-[200px] rounded-md bg-white text-slate-900 pl-7 sm:pl-9 pr-2 sm:pr-3 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-[rgb(7,126,173)]"
-          placeholder="Search..."
+          type="button"
+          value="Become Refresher"
+          class="hidden xl:inline-flex bg-[rgb(7,126,173)] rounded-md px-2 sm:px-3 py-1 sm:py-2 text-xs sm:text-sm font-semibold
+                 hover:bg-white hover:text-[rgb(163,55,6)] cursor-pointer transition"
         />
-      </div>
 
-      <!-- Profile -->
-      <div class="flex items-center gap-1 sm:gap-2">
-        <img class="h-6 sm:h-[30px] w-6 sm:w-[30px]" src="icons/gg--profile.svg" alt="Profile">
-        <select id="profile-select" class="hidden sm:block bg-transparent text-white text-sm outline-none">
-          <option value="profile">Me</option>
-        </select>
-      </div>
-
-      <!-- Button (hidden on small screens) -->
-      <input
-        type="button"
-        value="Become Refresher"
-        class="hidden xl:inline-flex bg-[rgb(7,126,173)] rounded-md px-2 sm:px-3 py-1 sm:py-2 text-xs sm:text-sm font-semibold
-               hover:bg-white hover:text-[rgb(163,55,6)] cursor-pointer transition"
-      />
-
-      <!-- Switch (hidden on tablet and below) -->
-      <div class="hidden lg:flex items-center gap-2">
-        <img class="h-6 sm:h-[28px] w-6 sm:w-[28px]" src="icons/switch.svg" alt="Switch">
-        <span class="text-xs">Switch to</span>
+        <!-- Switch (hidden on tablet and below) -->
+        <div class="hidden lg:flex items-center gap-2">
+          <img class="h-6 sm:h-[28px] w-6 sm:w-[28px]" src="icons/switch.svg" alt="Switch">
+          <span class="text-xs">Switch to</span>
+        </div>
       </div>
     </div>
 
-  </div>
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" class="mobile-menu bg-[rgb(145,48,5)] lg:hidden border-t border-[rgb(163,55,6)]">
+      <div class="px-3 py-3 space-y-2">
 
-  <!-- MOBILE MENU (hidden on desktop) -->
-  <div id="mobile-menu" class="mobile-menu bg-[rgb(145,48,5)] lg:hidden border-t border-[rgb(163,55,6)]">
-    <div class="px-3 py-3 space-y-2">
-      
-      <!-- Mobile Menu Item -->
-      <a href="#" class="relative flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[rgb(163,55,6)] transition group">
-        <img class="h-6 w-6" src="icons/group.svg" alt="My network">
-        <div class="flex flex-col flex-1">
-          <span class="text-sm font-semibold group-hover:text-white">My network</span>
-          <span class="text-[10px] text-slate-300 group-hover:text-slate-200">10 connections</span>
-        </div>
-        <span class="bg-[rgb(7,126,173)] rounded-full h-5 w-5 flex items-center justify-center text-[10px] font-bold">10</span>
-      </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[rgb(163,55,6)] transition group">
+          <img class="h-6 w-6" src="icons/group.svg" alt="My network">
+          <div class="flex flex-col flex-1">
+            <span class="text-sm font-semibold group-hover:text-white">My network</span>
+            <span class="text-[10px] text-slate-300 group-hover:text-slate-200">10 connections</span>
+          </div>
+          <span class="bg-[rgb(7,126,173)] rounded-full h-5 w-5 flex items-center justify-center text-[10px] font-bold">10</span>
+        </a>
 
-      <!-- Mobile Menu Item -->
-      <a href="#" class="relative flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[rgb(163,55,6)] transition group">
-        <img class="h-6 w-6" src="icons/course.svg" alt="My courses">
-        <div class="flex flex-col flex-1">
-          <span class="text-sm font-semibold group-hover:text-white">My courses</span>
-          <span class="text-[10px] text-slate-300 group-hover:text-slate-200">8 enrolled</span>
-        </div>
-        <span class="bg-[rgb(7,126,173)] rounded-full h-5 w-5 flex items-center justify-center text-[10px] font-bold">8</span>
-      </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[rgb(163,55,6)] transition group">
+          <img class="h-6 w-6" src="icons/course.svg" alt="My courses">
+          <div class="flex flex-col flex-1">
+            <span class="text-sm font-semibold group-hover:text-white">My courses</span>
+            <span class="text-[10px] text-slate-300 group-hover:text-slate-200">8 enrolled</span>
+          </div>
+          <span class="bg-[rgb(7,126,173)] rounded-full h-5 w-5 flex items-center justify-center text-[10px] font-bold">8</span>
+        </a>
 
-      <!-- Mobile Menu Item -->
-      <a href="#" class="relative flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[rgb(163,55,6)] transition group">
-        <img class="h-6 w-6" src="icons/notification.svg" alt="Notifications">
-        <div class="flex flex-col flex-1">
-          <span class="text-sm font-semibold group-hover:text-white">Notifications</span>
-          <span class="text-[10px] text-slate-300 group-hover:text-slate-200">4 new</span>
-        </div>
-        <span class="bg-[rgb(7,126,173)] rounded-full h-5 w-5 flex items-center justify-center text-[10px] font-bold">4</span>
-      </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[rgb(163,55,6)] transition group">
+          <img class="h-6 w-6" src="icons/notification.svg" alt="Notifications">
+          <div class="flex flex-col flex-1">
+            <span class="text-sm font-semibold group-hover:text-white">Notifications</span>
+            <span class="text-[10px] text-slate-300 group-hover:text-slate-200">4 new</span>
+          </div>
+          <span class="bg-[rgb(7,126,173)] rounded-full h-5 w-5 flex items-center justify-center text-[10px] font-bold">4</span>
+        </a>
 
-      <!-- Mobile Menu Item -->
-      <a href="#" class="relative flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[rgb(163,55,6)] transition group">
-        <img class="h-6 w-6" src="icons/tie.svg" alt="Job alerts">
-        <div class="flex flex-col flex-1">
-          <span class="text-sm font-semibold group-hover:text-white">Job alerts</span>
-          <span class="text-[10px] text-slate-300 group-hover:text-slate-200">5 alerts</span>
-        </div>
-        <span class="bg-[rgb(7,126,173)] rounded-full h-5 w-5 flex items-center justify-center text-[10px] font-bold">5</span>
-      </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[rgb(163,55,6)] transition group">
+          <img class="h-6 w-6" src="icons/tie.svg" alt="Job alerts">
+          <div class="flex flex-col flex-1">
+            <span class="text-sm font-semibold group-hover:text-white">Job alerts</span>
+            <span class="text-[10px] text-slate-300 group-hover:text-slate-200">5 alerts</span>
+          </div>
+          <span class="bg-[rgb(7,126,173)] rounded-full h-5 w-5 flex items-center justify-center text-[10px] font-bold">5</span>
+        </a>
 
+      </div>
     </div>
   </div>
-</div>
-
 
   <!-- PAGE GRID -->
   <main class="mx-auto w-full max-w-7xl px-2 sm:px-3 py-2 sm:py-4">
     <div class="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12">
 
-      <!-- LEFT SIDEBAR (hidden on mobile, compact on tablet) -->
+      <!-- LEFT SIDEBAR -->
       <aside class="hidden md:block lg:col-span-3">
         <div class="rounded-lg sm:rounded-xl bg-sky-50 border border-sky-100 overflow-hidden">
+
           <!-- cover + profile -->
+          
           <div class="relative h-20 sm:h-24 bg-slate-300">
-            <img class="h-full w-full object-cover" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="">
-            <div class="absolute -bottom-6 sm:-bottom-8 left-2 sm:left-4 h-12 sm:h-16 w-12 sm:w-16 rounded-full border-3 sm:border-4 border-white overflow-hidden">
-              <img class="h-full w-full object-cover" src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=400&auto=format&fit=crop" alt="">
+            <img class="h-full w-full object-cover"
+                 src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop"
+                 alt="">
+                  <a href="">
+            <div class="absolute -bottom-6 sm:-bottom-8 left-2 sm:left-4 h-12 sm:h-16 w-12 sm:w-16 rounded-full border-[3px] sm:border-4 border-white overflow-hidden">
+              <img class="h-full w-full object-cover"
+                   src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=400&auto=format&fit=crop"
+                   alt="">
             </div>
+            </a>
           </div>
+          
 
           <div class="pt-8 sm:pt-10 px-3 sm:px-4 pb-3 sm:pb-4">
             <div class="font-bold text-slate-900 text-sm">kalisa Felix</div>
@@ -187,27 +174,35 @@
           </div>
 
           <!-- stats -->
-          <div class="px-3 sm:px-4 pb-3 sm:pb-4 space-y-1 sm:space-y-2 text-xs sm:text-sm">
+          <div class="px-3 sm:px-4 pb-3 sm:pb-4 space-y-1 sm:space-y-2">
+            <a href="">
             <div class="flex items-center justify-between rounded-lg bg-white px-2 sm:px-3 py-1 sm:py-2 border text-xs">
               <span><img src="icons/lets-icons--view-fill.svg" alt="" class="h-4 w-4"></span>
-              <span class="text-slate-700 text-xs">Profile viewers</span>
+              <span class="text-slate-700">Profile viewers</span>
               <span class="font-bold text-sky-600">8</span>
             </div>
+            </a>
+            <a href="">
             <div class="flex items-center justify-between rounded-lg bg-white px-2 sm:px-3 py-1 sm:py-2 border text-xs">
-               <span><img src="icons/solar--case-round-bold.svg" alt="" class="h-4 w-4"></span>
-              <span class="text-slate-700 text-xs">Job application</span>
+              <span><img src="icons/solar--case-round-bold.svg" alt="" class="h-4 w-4"></span>
+              <span class="text-slate-700">Job application</span>
               <span class="font-bold text-sky-600">3</span>
             </div>
+            </a>
+            <a href="">
             <div class="flex items-center justify-between rounded-lg bg-white px-2 sm:px-3 py-1 sm:py-2 border text-xs">
-               <span><img src="icons/fa7-solid--comments.svg" alt="" class="h-4 w-4"></span>
-              <span class="text-slate-700 text-xs">Recruiter interview</span>
+              <span><img src="icons/fa7-solid--comments.svg" alt="" class="h-4 w-4"></span>
+              <span class="text-slate-700">Recruiter interview</span>
               <span class="font-bold text-sky-600">6</span>
             </div>
+            </a>
+            <a href="">
             <div class="flex items-center justify-between rounded-lg bg-white px-2 sm:px-3 py-1 sm:py-2 border text-xs">
               <span><img src="icons/uis--favorite.svg" alt="" class="h-4 w-4"></span>
-              <span class="text-slate-700 text-xs">Saved favourite offers</span>
+              <span class="text-slate-700">Saved favourite offers</span>
               <span class="font-bold text-sky-600">8</span>
             </div>
+            </a>
           </div>
 
           <!-- company page -->
@@ -218,42 +213,29 @@
             </button>
 
             <div class="mt-3 rounded-lg bg-white border p-2 sm:p-3">
-              <div class="flex items-center gap-2">
-<div class="flex flex-col items-start gap-2 flex-shrink-0">
+              <!-- IMPORTANT: relative for absolute logo -->
+              <div class="relative">
+                <img src="icons/kigali.jpg" class="h-16 sm:h-20 w-full object-cover rounded-md" alt="">
+                <div class="absolute left-2 -bottom-4 h-8 sm:h-10 w-8 sm:w-10 rounded bg-slate-200 overflow-hidden border border-white">
+                  <img class="h-full w-full object-cover" src="icons/airtel.png" alt="">
+                </div>
+              </div>
 
-  <!-- Cover Image -->
-  <div>
-    <img src="icons/kigali.jpg"
-         class="h-16 sm:h-20 w-40 sm:w-60 object-cover rounded-md"
-         alt="">
-  </div>
-
-  <!-- Logo -->
-  <div class="h-8 sm:h-10 w-8 sm:w-10 rounded bg-slate-200 overflow-hidden mt-12 ml-2 absolute">
-    <img class="h-full w-full object-cover "
-         src="icons/airtel.png"
-         alt="">
-  </div>
-
-  <!-- Text -->
-  <div class="mt-3">
-    <div class="font-semibold text-slate-900 text-xs sm:text-sm ">
-      Airtel
-    </div>
-    <div class="text-xs text-slate-600">
-      Telecommunication
-    </div>
-  </div>
-
-</div>
-
-                
+              <div class="mt-6">
+                <div class="font-semibold text-slate-900 text-xs sm:text-sm">Airtel</div>
+                <div class="text-xs text-slate-600">Telecommunication</div>
               </div>
 
               <div class="mt-3 space-y-2 text-xs">
+                <a href="">
                 <div class="flex justify-between"><span class="text-slate-600">Page visitors today</span><b class="text-sky-600">99</b></div>
+                </a>
+                <a href="">
                 <div class="flex justify-between"><span class="text-slate-600">Page followers today</span><b class="text-sky-600">47</b></div>
+                </a>
+                <a href="">
                 <div class="flex justify-between"><span class="text-slate-600">Applications who interest</span><b class="text-sky-600">87</b></div>
+                </a>
               </div>
             </div>
 
@@ -270,1001 +252,345 @@
       <!-- MIDDLE CONTENT -->
       <section class="lg:col-span-6 space-y-3 sm:space-y-4">
 
-       <!-- Home header -->
-<div class="bg-white border rounded-md px-2 sm:px-3 py-2 flex items-center justify-between">
-  <div class="font-bold text-slate-900 text-xs sm:text-sm">Home</div>
-  <button class="text-slate-500 hover:text-slate-700 text-sm">☆</button>
-</div>
+        <div class="bg-white border rounded-md px-2 sm:px-3 py-2 flex items-center justify-between">
+          <div class="font-bold text-slate-900 text-xs sm:text-sm">Home</div>
+          <button class="text-slate-500 hover:text-slate-700 text-sm">☆</button>
+        </div>
 
-<!-- Post box (exact style like screenshot) -->
-<div class="bg-white border rounded-md overflow-hidden">
+        <!-- Post box -->
+        <div class="bg-white border rounded-md overflow-hidden">
+          <div class="flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-2 sm:py-3">
+            <img class="h-7 sm:h-9 w-7 sm:w-9 rounded-full object-cover flex-shrink-0"
+                 src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=200&auto=format&fit=crop"
+                 alt="">
+            <input class="flex-1 min-w-0 rounded-lg border px-2 sm:px-3 py-1 sm:py-2 text-xs sm:text-sm outline-none focus:border-sky-400 transition"
+                   placeholder="I have a job, I can post!" />
+          </div>
 
-  <!-- row 1: avatar + text -->
-  <div class="flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-2 sm:py-3">
-    <img class="h-7 sm:h-9 w-7 sm:w-9 rounded-full object-cover flex-shrink-0"
-         src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=200&auto=format&fit=crop"
-         alt="">
-                <input class="flex-1 min-w-0 rounded-lg border px-2 sm:px-3 py-1 sm:py-2 text-xs sm:text-sm outline-none focus:border-sky-400 transition"
-                placeholder="I have a job, I can post!" />
-  </div>
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-0 px-2 sm:px-3 pb-2 sm:pb-3 text-xs">
+            <div class="flex items-center gap-1 sm:gap-2 text-[rgb(7,126,173)] font-semibold">
+              <span>🌍</span>
+              <select class="bg-transparent outline-none cursor-pointer text-xs">
+                <option>Your Followers</option>
+              </select>
+            </div>
 
-  <!-- row 2: left followers + right controls -->
-  <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-0 px-2 sm:px-3 pb-2 sm:pb-3 text-xs">
+            <div class="flex items-center gap-1 sm:gap-3 flex-wrap sm:flex-nowrap">
+              <span><img src="icons/flat-color-icons--info.svg" alt="" class="h-4 w-4"></span>
+              <select class="bg-transparent text-xs font-semibold text-[rgb(7,126,173)] outline-none cursor-pointer">
+                <option>US$ 99.99</option>
+              </select>
 
-    <!-- left -->
-    <div class="flex items-center gap-1 sm:gap-2 text-xs text-[rgb(7,126,173)] font-semibold">
-      <span>🌍</span>
-      <select class="bg-transparent outline-none cursor-pointer text-xs">
-        <option>Your Followers</option>
-      </select>
-    </div>
+              <button class="h-6 sm:h-7 px-4 sm:px-6 rounded-full bg-[rgb(56,162,204)] text-white text-xs font-semibold hover:bg-[rgb(163,55,6)] transition">
+                Post
+              </button>
 
-    <!-- right -->
-    <div class="flex items-center gap-1 sm:gap-3 flex-wrap sm:flex-nowrap">
-      <span><img src="icons/flat-color-icons--info.svg" alt="" class="h-4 w-4"></span>
-      <select class="bg-transparent text-xs font-semibold text-[rgb(7,126,173)] outline-none cursor-pointer">
-        <option>US$ 99.99</option>
-      </select>
+              <span class="text-xs font-semibold text-[rgb(7,126,173)] whitespace-nowrap">
+                16K Jobless
+              </span>
+            </div>
+          </div>
+        </div>
 
-      <button
-        class="h-6 sm:h-7 px-4 sm:px-6 rounded-full bg-[rgb(56,162,204)] text-white text-xs font-semibold
-               hover:bg-[rgb(163,55,6)] transition">
-        Post
-      </button>
+        <!-- Job cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
 
-      <span class="text-xs font-semibold text-[rgb(7,126,173)] whitespace-nowrap">
-        16K Jobless
-      </span>
-    </div>
+          <div class="bg-white border rounded-md p-2 sm:p-3 text-center">
+            <img class="mx-auto h-16 sm:h-20 w-16 sm:w-20 object-contain" src="icons/airtel.png" alt="">
+            <div class="mt-1 text-[10px] sm:text-[11px] font-semibold text-slate-900 flex justify-center items-center gap-1">
+              Airtel Rwanda
+              <img class="h-4 sm:h-5 w-4 sm:w-5 object-contain"
+                   src="icons/blue-badge-of-account-instagram-verified-icon-701751695136692pz73igosqx.png" alt="">
+            </div>
+            <div class="mt-2 text-[9px] sm:text-[10px] font-semibold text-slate-700">Network & System Administrator</div>
+            <div class="text-[8px] sm:text-[9px] text-slate-500">Bachelor Degree in Software Engineering</div>
+            <button class="mt-2 w-full rounded-md bg-[rgb(56,162,204)] py-1 sm:py-2 text-[9px] sm:text-[10px] font-semibold text-white hover:bg-[rgb(163,55,6)] transition">
+              Urgent Hiring !
+            </button>
+          </div>
 
-  </div>
-</div>
+          <div class="bg-white border rounded-md p-2 sm:p-3 text-center">
+            <img class="mx-auto h-16 sm:h-24 w-16 sm:w-24 object-contain" src="icons/eagle.webp" alt="">
+            <div class="mt-1 text-[10px] sm:text-[11px] font-semibold text-slate-900 flex justify-center items-center gap-1">
+              Twapela
+              <img class="h-4 sm:h-5 w-4 sm:w-5 object-contain"
+                   src="icons/blue-badge-of-account-instagram-verified-icon-701751695136692pz73igosqx.png" alt="">
+            </div>
+            <div class="mt-2 text-[9px] sm:text-[10px] font-semibold text-slate-700">Machine Learning Engineer</div>
+            <div class="text-[8px] sm:text-[9px] text-slate-500">Bachelor Degree in Data Science</div>
+            <button class="mt-2 w-full rounded-md bg-[rgb(56,162,204)] py-1 sm:py-2 text-[9px] sm:text-[10px] font-semibold text-white hover:bg-[rgb(163,55,6)] transition">
+              Urgent Hiring !
+            </button>
+          </div>
 
-<!-- Job cards row (3 cards like screenshot) -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
+          <div class="bg-white border rounded-md p-2 sm:p-3 text-center">
+            <img class="mx-auto h-16 sm:h-24 w-16 sm:w-24 object-contain" src="icons/mpuza.png" alt="">
+            <div class="mt-1 text-[10px] sm:text-[11px] font-semibold text-slate-900 flex justify-center items-center gap-1">
+              Mpuza, Inc
+              <img class="h-4 sm:h-5 w-4 sm:w-5 object-contain"
+                   src="icons/blue-badge-of-account-instagram-verified-icon-701751695136692pz73igosqx.png" alt="">
+            </div>
+            <div class="mt-2 text-[9px] sm:text-[10px] font-semibold text-slate-700">Front-end Developer</div>
+            <div class="text-[8px] sm:text-[9px] text-slate-500">Bachelor Degree in Software Engineering</div>
+            <button class="mt-2 w-full rounded-md bg-[rgb(56,162,204)] py-1 sm:py-2 text-[9px] sm:text-[10px] font-semibold text-white hover:bg-[rgb(163,55,6)] transition">
+              Urgent Hiring !
+            </button>
+          </div>
+        </div>
 
-  <!-- card -->
-  <div class="bg-white border rounded-md p-2 sm:p-3 text-center ">
-    <img class="mx-auto h-16 sm:h-20 w-16 sm:w-20 object-contain"
-         src="icons/airtel.png"
-         alt="">
-    <div class="mt-1 text-[10px] sm:text-[11px] font-semibold text-slate-900 flex justify-center items-center gap-1">Airtel Rwanda <div class="verify"> <img class="h-4 sm:h-5 w-4 sm:w-5 object-contain"
-         src="icons/blue-badge-of-account-instagram-verified-icon-701751695136692pz73igosqx.png"
-         alt=""></div></div>
-    <div class="mt-2 text-[9px] sm:text-[10px] font-semibold text-slate-700">Network & System Administrator</div>
-    <div class="text-[8px] sm:text-[9px] text-slate-500">Bachelor Degree in Software Engineering</div>
-    <button class="mt-2 w-full rounded-md bg-[rgb(56,162,204)] py-1 sm:py-2 text-[9px] sm:text-[10px] font-semibold text-white hover:bg-[rgb(163,55,6)] transition">
-      Urgent Hiring !
-    </button>
-  </div>
+        <!-- Feed post 1 -->
+        <article class="bg-white border rounded-md overflow-hidden">
+          <div class="flex items-center justify-between px-2 sm:px-3 py-2">
+            <div class="flex items-center gap-2">
+              <div class="h-4 w-24 sm:w-32 rounded-md bg-[rgb(56,162,204)]"></div>
+            </div>
+            <button class="text-xs text-slate-600 hover:text-slate-800 flex gap-1 transition">
+              <span>Follow</span>
+            </button>
+          </div>
 
-  <div class="bg-white border rounded-md p-2 sm:p-3 text-center">
-    <img class="mx-auto h-16 sm:h-24 w-16 sm:w-24 object-contain"
-         src="icons/eagle.webp"
-         alt="">
-    <div class="mt-1 text-[10px] sm:text-[11px] font-semibold text-slate-900 flex justify-center items-center gap-1">Twapela <div class="verify"> <img class="h-4 sm:h-5 w-4 sm:w-5 object-contain"
-         src="icons/blue-badge-of-account-instagram-verified-icon-701751695136692pz73igosqx.png"
-         alt=""></div></div>
-    <div class="mt-2 text-[9px] sm:text-[10px] font-semibold text-slate-700">Machine Learning Engineer</div>
-    <div class="text-[8px] sm:text-[9px] text-slate-500">Bachelor Degree in Data Science</div>
-    <button class="mt-2 w-full rounded-md bg-[rgb(56,162,204)] py-1 sm:py-2 text-[9px] sm:text-[10px] font-semibold text-white hover:bg-[rgb(163,55,6)] transition">
-      Urgent Hiring !
-    </button>
-  </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-0 px-2 sm:px-3 pb-2">
+            <div class="space-y-1 sm:space-y-2 text-[10px] sm:text-[11px] text-slate-700 sm:ml-8">
+              <div class="flex items-center gap-2"><span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
+<span>3 Vacant Positions</span></div>
+              <div class="flex items-center gap-2"><span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
+<span>1 Year of Experience</span></div>
+              <div class="flex items-center gap-2"><span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
+<span>Bachelor Degree</span></div>
+            </div>
 
-  <div class="bg-white border rounded-md p-2 sm:p-3 text-center">
-    <img class="mx-auto h-16 sm:h-24 w-16 sm:w-24 object-contain"
-         src="icons/mpuza.png"
-         alt="">
-    <div class="mt-1 text-[10px] sm:text-[11px] font-semibold text-slate-900 flex justify-center items-center gap-1">Mpuza, Inc <div class="verify"> <img class="h-4 sm:h-5 w-4 sm:w-5 object-contain"
-         src="icons/blue-badge-of-account-instagram-verified-icon-701751695136692pz73igosqx.png"
-         alt=""></div></div>
-    <div class="mt-2 text-[9px] sm:text-[10px] font-semibold text-slate-700">Front-end Developer</div>
-    <div class="text-[8px] sm:text-[9px] text-slate-500">Bachelor Degree in Software Engineering</div>
-    <button class="mt-2 w-full rounded-md bg-[rgb(56,162,204)] py-1 sm:py-2 text-[9px] sm:text-[10px] font-semibold text-white hover:bg-[rgb(163,55,6)] transition">
-      Urgent Hiring !
-    </button>
-  </div>
+            <div class="text-left sm:text-right">
+              <div class="flex sm:justify-end gap-2 sm:gap-4 text-[10px] sm:text-[11px] font-bold text-red-500">
+                <span>04</span><span>08</span><span>44</span>
+              </div>
+              <div class="flex sm:justify-end gap-2 sm:gap-4 text-[9px] sm:text-[10px] text-slate-500">
+                <span>Days</span><span>Hours</span><span>Minutes</span>
+              </div>
+            </div>
+          </div>
 
-</div>
+          <div class="border-t px-2 sm:px-3 py-2 flex flex-wrap items-center justify-center gap-2 sm:gap-6 text-[10px] sm:text-[11px] text-slate-600">
+            <button class="hover:text-slate-800 transition">❤ Like</button>
+            <button class="hover:text-slate-800 transition">💬 Comment</button>
+            <button class="hover:text-slate-800 transition">⤴ Share</button>
+            <button class="hover:text-slate-800 transition">☆ Favourite</button>
+          </div>
+        </article>
 
-<!-- Feed post (exact layout: left bullets + right timer + bottom actions) -->
-<article class="bg-white border rounded-md overflow-hidden">
+        <!-- Feed post 2 -->
+        <article class="bg-white border rounded-md overflow-hidden">
+          <div class="flex items-center justify-between px-2 sm:px-3 py-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="h-6 sm:h-7 w-6 sm:w-7 rounded-full bg-slate-200 flex-shrink-0 overflow-hidden">
+                <img class="h-full w-full object-cover" src="icons/One-Acre-Fund.png" alt="">
+              </div>
+              <div class="text-xs font-semibold text-slate-900 truncate">
+                One Acre Fund
+              </div>
+              <img class="h-4 sm:h-5 w-4 sm:w-5 object-contain flex-shrink-0"
+                   src="icons/blue-badge-of-account-instagram-verified-icon-701751695136692pz73igosqx.png" alt="">
+            </div>
+            <button class="text-xs text-slate-600 hover:text-slate-800 transition flex-shrink-0">Follow</button>
+          </div>
 
-  <!-- top bar -->
-  <div class="flex items-center justify-between px-2 sm:px-3 py-2">
-    <div class="flex items-center gap-2">
-       <div class="h-4 w-24 sm:w-32 rounded-md bg-[rgb(56,162,204)]"></div>
-    </div>
-    <button class="text-xs text-slate-600 hover:text-slate-800 flex gap-1 transition"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><g fill="none"><path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"/><path fill="#28a1d1" d="M16 14a5 5 0 0 1 5 5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a5 5 0 0 1 5-5zm5.414-4.919a1 1 0 0 1 1.498 1.32l-.084.095L20 13.324a1 1 0 0 1-1.32.083l-.094-.083l-1.414-1.414a1 1 0 0 1 1.32-1.498l.094.084l.707.707zM12 2a5 5 0 1 1 0 10a5 5 0 0 1 0-10" stroke-width="0.5" stroke="#000"/></g></svg><span class="hidden sm:inline">Follow</span></button>
-  </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-0 px-2 sm:px-3 pb-2">
+            <div class="space-y-1 sm:space-y-2 text-[10px] sm:text-[11px] text-slate-700">
+              <div class="flex items-center gap-2"><span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
+<span>3 Vacant Positions</span></div>
+              <div class="flex items-center gap-2">        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
+<span>1 Year of Experience</span></div>
+              <div class="flex items-center gap-2">        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
+<span>Bachelor Degree</span></div>
+            </div>
 
-  <!-- content row -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-0 px-2 sm:px-3 pb-2">
-    <!-- left bullets -->
-    <div class="space-y-1 sm:space-y-2 text-[10px] sm:text-[11px] text-slate-700 sm:ml-8">
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>3 Vacant Positions</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>1 Year of Experience</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Bachelor Degree</span>
-      </div>
-    </div>
+            <div class="text-left sm:text-right">
+              <div class="flex sm:justify-end gap-2 sm:gap-4 text-[10px] sm:text-[11px] font-bold text-red-500">
+                <span>04</span><span>08</span><span>44</span>
+              </div>
+              <div class="flex sm:justify-end gap-2 sm:gap-4 text-[9px] sm:text-[10px] text-slate-500">
+                <span>Days</span><span>Hours</span><span>Minutes</span>
+              </div>
+            </div>
+          </div>
 
-    <!-- right timer -->
-    <div class="text-left sm:text-right">
-      <div class="flex sm:justify-end gap-2 sm:gap-4 text-[10px] sm:text-[11px] font-bold text-red-500">
-        <span>04</span><span>08</span><span>44</span>
-      </div>
-      <div class="flex sm:justify-end gap-2 sm:gap-4 text-[9px] sm:text-[10px] text-slate-500">
-        <span>Days</span><span>Hours</span><span>Minutes</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- actions row -->
-  <div class="border-t px-2 sm:px-3 py-2 flex flex-wrap items-center justify-center gap-2 sm:gap-6 text-[10px] sm:text-[11px] text-slate-600">
-    <button class="hover:text-slate-800 transition">❤ Like</button>
-    <button class="hover:text-slate-800 transition">💬 Comment</button>
-    <button class="hover:text-slate-800 transition">⤴ Share</button>
-    <button class="hover:text-slate-800 transition">☆ Favourite</button>
-  </div>
-</article>
-
-
-<article class="bg-white border rounded-md overflow-hidden">
-
-  <!-- top bar -->
-  <div class="flex items-center justify-between px-2 sm:px-3 py-2">
-    <div class="flex items-center gap-2">
-      <div class="h-6 sm:h-7 w-6 sm:w-7 rounded-full bg-slate-200 flex-shrink-0"><img src="icons/One-Acre-Fund.png" alt="" srcset=""></div>
-      <div class="text-xs sm:text-xs font-semibold text-slate-900 flex justify-center items-center gap-1"><span class="truncate">One Acre Fund</span> <div class="verify flex-shrink-0"> <img class="h-4 sm:h-5 w-4 sm:w-5 object-contain"
-         src="icons/blue-badge-of-account-instagram-verified-icon-701751695136692pz73igosqx.png"
-         alt=""></div></div>
-    </div>
-    <button class="text-xs text-slate-600 hover:text-slate-800 flex gap-1 transition flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><g fill="none"><path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"/><path fill="#28a1d1" d="M16 14a5 5 0 0 1 5 5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a5 5 0 0 1 5-5zm5.414-4.919a1 1 0 0 1 1.498 1.32l-.084.095L20 13.324a1 1 0 0 1-1.32.083l-.094-.083l-1.414-1.414a1 1 0 0 1 1.32-1.498l.094.084l.707.707zM12 2a5 5 0 1 1 0 10a5 5 0 0 1 0-10" stroke-width="0.5" stroke="#000"/></g></svg><span class="hidden sm:inline">Follow</span></button>
-  </div>
-
-  <!-- content row -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-0 px-2 sm:px-3 pb-2">
-    <!-- left bullets -->
-    <div class="space-y-1 sm:space-y-2 text-[10px] sm:text-[11px] text-slate-700">
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>3 Vacant Positions</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>1 Year of Experience</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Bachelor Degree</span>
-      </div>
-    </div>
-
-    <!-- right timer -->
-    <div class="text-left sm:text-right">
-      <div class="flex sm:justify-end gap-2 sm:gap-4 text-[10px] sm:text-[11px] font-bold text-red-500">
-        <span>04</span><span>08</span><span>44</span>
-      </div>
-      <div class="flex sm:justify-end gap-2 sm:gap-4 text-[9px] sm:text-[10px] text-slate-500">
-        <span>Days</span><span>Hours</span><span>Minutes</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- actions row -->
-  <div class="border-t px-2 sm:px-3 py-2 flex flex-wrap items-center justify-center gap-2 sm:gap-6 text-[10px] sm:text-[11px] text-slate-600">
-    <button class="hover:text-slate-800 transition">❤ Like</button>
-    <button class="hover:text-slate-800 transition">💬 Comment</button>
-    <button class="hover:text-slate-800 transition">⤴ Share</button>
-    <button class="hover:text-slate-800 transition">☆ Favourite</button>
-  </div>
-</article>
+          <div class="border-t px-2 sm:px-3 py-2 flex flex-wrap items-center justify-center gap-2 sm:gap-6 text-[10px] sm:text-[11px] text-slate-600">
+            <button class="hover:text-slate-800 transition">❤ Like</button>
+            <button class="hover:text-slate-800 transition">💬 Comment</button>
+            <button class="hover:text-slate-800 transition">⤴ Share</button>
+            <button class="hover:text-slate-800 transition">☆ Favourite</button>
+          </div>
+        </article>
       </section>
 
-    <!-- RIGHT PANEL -->
-<aside class="lg:col-span-3 space-y-3 sm:space-y-4">
+      <!-- RIGHT PANEL -->
+      <aside class="lg:col-span-3 space-y-3 sm:space-y-4">
 
-  <!-- TOP CARDS (Profile + Favourite Jobs) -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+          <div class="bg-white border rounded-md p-2 sm:p-3 flex flex-col items-center text-center">
+            <img class="h-16 sm:h-20 w-16 sm:w-20 rounded-full object-cover" src="icons/aaaa.png" alt="">
+            <div class="mt-2 text-xs font-semibold text-slate-800 line-clamp-2">The application has been created!</div>
+            <div class="text-[9px] sm:text-[10px] text-pink-500 mt-1">We appreciate your honesty!</div>
+          </div>
 
-    <!-- Profile card -->
-    <div class="bg-white border rounded-md p-2 sm:p-3 flex flex-col items-center text-center">
-      <img class="h-16 sm:h-22 w-16 sm:w-20 rounded-full object-cover"
-        src="icons/aaaa.png" alt=""/>
-      <div class="mt-2 text-xs font-semibold text-slate-800 line-clamp-2">
-        The application has been created!
-      </div>
-      <div class="text-[9px] sm:text-[10px] text-pink-500 mt-1">
-        We appreciate your honesty!
-      </div>
-    </div>
-
-    <!-- Favourite Jobs -->
-    <div class="bg-white border rounded-md overflow-hidden">
-      <div class="bg-sky-500 text-white text-xs font-semibold px-2 sm:px-3 py-1">
-        ★ Favourite Jobs
-      </div>
-      <div class="p-2 sm:p-3 text-[10px] sm:text-[11px] text-slate-600">
-        Click on interested Job favourite icon to save it here!
-      </div>
-      <div class="px-2 sm:px-3 pb-2 sm:pb-3">
-        <div class="rounded-md bg-slate-100 border h-16 flex items-center justify-center text-[9px] sm:text-[10px] text-slate-400">
-          Preview area
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- MAIN JOB DETAILS CARD -->
-  <div class="bg-white border rounded-md overflow-hidden">
-
-    <!-- Header -->
-    <div class="p-2 sm:p-4 border-b">
-
-      <div class="flex items-start justify-between gap-2">
-
-        <!-- Company Info -->
-        <div class="flex gap-2 sm:gap-3 min-w-0 flex-1">
-          <img
-            class="h-8 sm:h-10 w-8 sm:w-10 object-contain flex-shrink-0"
-            src="icons/airtel.png"
-            alt=""
-          />
-          <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">
-              Airtel Rwanda
+          <div class="bg-white border rounded-md overflow-hidden">
+            <div class="bg-sky-500 text-white text-xs font-semibold px-2 sm:px-3 py-1">★ Favourite Jobs</div>
+            <div class="p-2 sm:p-3 text-[10px] sm:text-[11px] text-slate-600">
+              Click on interested Job favourite icon to save it here!
             </div>
-            <div class="text-xs font-semibold text-slate-700 line-clamp-1">
-              Network & System Administrator (Full-Time)
-            </div>
-            <div class="text-xs text-slate-500">
-              Telecommunication
+            <div class="px-2 sm:px-3 pb-2 sm:pb-3">
+              <div class="rounded-md bg-slate-100 border h-16 flex items-center justify-center text-[9px] sm:text-[10px] text-slate-400">
+                Preview area
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Star + Close -->
-        <div class="flex gap-1 sm:gap-2 flex-shrink-0">
-          <button class="h-7 sm:h-8 w-7 sm:w-8 rounded-md border bg-slate-50 text-slate-600 hover:bg-slate-100 transition text-sm sm:text-base">
-            ☆
-          </button>
-          <button class="h-7 sm:h-8 w-7 sm:w-8 rounded-md border bg-slate-50 text-slate-600 hover:bg-slate-100 transition text-sm sm:text-base">
-            ✕
-          </button>
-        </div>
-
-      </div>
-
-      <!-- TIMER -->
-      <div class="mt-3 sm:mt-4 grid grid-cols-3 gap-1 sm:gap-2 text-center text-xs">
-        <div class="rounded-md p-1 sm:p-2">
-          <div class="text-sm sm:text-base font-bold text-red-500">04</div>
-          <div class="text-[9px] sm:text-[10px] text-slate-500">Days</div>
-        </div>
-        <div class="rounded-md p-1 sm:p-2">
-          <div class="text-sm sm:text-base font-bold text-red-500">08</div>
-          <div class="text-[9px] sm:text-[10px] text-slate-500">Hours</div>
-        </div>
-        <div class="rounded-md p-1 sm:p-2">
-          <div class="text-sm sm:text-base font-bold text-red-500">44</div>
-          <div class="text-[9px] sm:text-[10px] text-slate-500">Minutes</div>
-        </div>
-      </div>
-
-    </div>
-
-<!-- BODY (tight spacing like screenshot) -->
-<div class="p-2 sm:p-3 text-xs sm:text-sm text-slate-700 space-y-2 max-h-96 overflow-y-auto">
-
-  <!-- Job Description -->
-  <div>
-    <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-4">Job Description</h4>
-    <p class="text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4 mt-1">
-      This job will be based in Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-    </p>
-  </div>
-
-  <!-- Number of Positions -->
-  <div>
-    <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-4">Number of Positions</h4>
-    <ul class="mt-1 space-y-1">
-      <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-    </ul>
-  </div>
-
-  <!-- Direct Supervisor -->
-  <div>
-    <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-4">Direct Supervisor</h4>
-    <ul class="mt-1 space-y-1">
-      <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-    </ul>
-  </div>
-
-  <!-- Duties and Responsibilities -->
-  <div>
-    <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-4">Duties and Responsibilities</h4>
-    <ul class="mt-1 space-y-1">
-      <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-      <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-    </ul>
-  </div>
-
-  <!-- Qualifications -->
-  <div>
-    <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-4">Qualifications</h4>
-    <ul class="mt-1 space-y-1">
-      <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-      <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-    </ul>
-  </div>
-
-  <!-- Experience -->
-  <div>
-    <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-4">Experience</h4>
-    <ul class="mt-1 space-y-1">
-      <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-    </ul>
-  </div>
-
-  <!-- Certificate -->
-  <div>
-    <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-4">Certificate</h4>
-    <ul class="mt-1 space-y-1">
-      <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-    </ul>
-  </div>
-
-</div>
-
-
-  </div>
-
-</aside>
-
-  </main>
-
-  <!-- HAMBURGER MENU SCRIPT -->
-  <script>
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    menuToggle.addEventListener('click', function() {
-      mobileMenu.classList.toggle('active');
-    });
-
-    // Close menu when a link is clicked
-    const mobileMenuLinks = mobileMenu.querySelectorAll('a');
-    mobileMenuLinks.forEach(link => {
-      link.addEventListener('click', function() {
-        mobileMenu.classList.remove('active');
-      });
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener('click', function(event) {
-      if (!event.target.closest('#menu-toggle') && !event.target.closest('#mobile-menu')) {
-        mobileMenu.classList.remove('active');
-      }
-    });
-
-    // Close menu when screen resizes to lg or larger
-    window.addEventListener('resize', function() {
-      if (window.innerWidth >= 1024) {
-        mobileMenu.classList.remove('active');
-      }
-    });
-  </script>
-</body>
-</html>
-
-    <!-- MIDDLE: Menu icons -->
-    <div class="hidden md:flex items-center gap-10 gap-x-20">
-
-      <!-- Item -->
-      <a href="#" class="relative flex flex-col items-center text-xs">
-        <span class="absolute  right-1 h-[17px] w-[17px] rounded-full bg-[rgb(7,126,173)] text-[10px] grid place-items-center">
-          10
-        </span>
-        <img class="h-[28px] w-[28px]" src="../mpuza dashboard/icons/group.svg" alt="">
-        <span class="mt-1">My network</span>
-      </a>
-
-      <a href="#" class="relative flex flex-col items-center text-xs">
-        <span class="absolute  right-1 h-[17px] w-[17px] rounded-full bg-[rgb(7,126,173)] text-[10px] grid place-items-center">
-          8
-        </span>
-        <img class="h-[28px] w-[28px]" src="../mpuza dashboard/icons/course.svg" alt="">
-        <span class="mt-1">My courses</span>
-      </a>
-
-      <a href="#" class="relative flex flex-col items-center text-xs">
-        <span class="absolute  right-1 h-[17px] w-[17px] rounded-full bg-[rgb(7,126,173)] text-[10px] grid place-items-center">
-          4
-        </span>
-        <img class="h-[28px] w-[28px]" src="../mpuza dashboard/icons/notification.svg" alt="">
-        <span class="mt-1">Notifications</span>
-      </a>
-
-      <a href="#" class="relative flex flex-col items-center text-xs">
-        <span class="absolute right-1 h-[17px] w-[17px] rounded-full bg-[rgb(7,126,173)] text-[10px] grid place-items-center">
-          5
-        </span>
-        <img class="h-[28px] w-[28px]" src="../mpuza dashboard/icons/tie.svg" alt="">
-        <span class="mt-1">Job alerts</span>
-      </a>
-
-    </div>
-
-    <!-- RIGHT: Search + Profile + Button + Switch -->
-    <div class="flex items-center gap-3">
-
-      <!-- Search -->
-      <div class="relative hidden sm:block">
-        <img class="absolute left-2 top-1/2 -translate-y-1/2 h-5 w-5 opacity-90"
-             src="../mpuza dashboard/icons/search.svg" alt="">
-        <input
-          type="search"
-          class="h-9 w-[200px] rounded-md bg-white text-slate-900 pl-9 pr-3 text-sm outline-none"
-          placeholder="Search..."
-        />
-      </div>
-
-      <!-- Profile -->
-      <div class="flex items-center gap-2">
-        <img class="h-[30px] w-[30px]" src="../mpuza dashboard/icons/gg--profile.svg" alt="">
-        <select id="profile-select" class="bg-transparent text-white text-sm outline-none">
-          <option value="profile">Me</option>
-        </select>
-      </div>
-
-      <!-- Button -->
-      <input
-        type="button"
-        value="Become Refresher"
-        class="hidden lg:inline-flex bg-[rgb(7,126,173)] rounded-md px-3 py-2 text-sm font-semibold
-               hover:bg-white hover:text-[rgb(163,55,6)] cursor-pointer"
-      />
-
-      <!-- Switch -->
-      <div class="hidden md:flex items-center gap-2">
-        <img class="h-[28px] w-[28px]" src="../mpuza dashboard/icons/switch.svg" alt="">
-        <span class="text-xs">Switch to</span>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-
-  <!-- PAGE GRID -->
-  <main class="mx-auto max-w-7xl px-3 py-4">
-    <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
-
-      <!-- LEFT SIDEBAR -->
-      <aside class="lg:col-span-3">
-        <div class="rounded-xl bg-sky-50 border border-sky-100 overflow-hidden">
-          <!-- cover + profile -->
-          <div class="relative h-24 bg-slate-300">
-            <img class="h-24 w-full object-cover" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="">
-            <div class="absolute -bottom-8 left-4 h-16 w-16 rounded-full border-4 border-white overflow-hidden">
-              <img class="h-full w-full object-cover" src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=400&auto=format&fit=crop" alt="">
-            </div>
-          </div>
-
-          <div class="pt-10 px-4 pb-4">
-            <div class="font-bold text-slate-900">kalisa Felix</div>
-            <div class="text-xs text-slate-600">Briefly describe who you are</div>
-          </div>
-
-          <!-- stats -->
-          <div class="px-4 pb-4 space-y-2 text-sm">
-            <div class="flex items-center justify-between rounded-lg bg-white px-3 py-2 border">
-              <span><img src="../mpuza dashboard/icons/lets-icons--view-fill.svg" alt="" srcset=""></span>
-              <span class="text-slate-700">My profile viewers</span>
-              <span class="font-bold text-sky-600">8</span>
-            </div>
-            <div class="flex items-center justify-between rounded-lg bg-white px-3 py-2 border">
-               <span><img src="../mpuza dashboard/icons/solar--case-round-bold.svg" alt="" srcset="" class="h-6 w-6"></span>
-              <span class="text-slate-700">Job application</span>
-              <span class="font-bold text-sky-600">3</span>
-            </div>
-            <div class="flex items-center justify-between rounded-lg bg-white px-3 py-2 border">
-               <span><img src="../mpuza dashboard/icons/fa7-solid--comments.svg" alt="" srcset="" class="h-6 w-6"></span>
-              <span class="text-slate-700">Recruiter interview</span>
-              <span class="font-bold text-sky-600">6</span>
-            </div>
-            <div class="flex items-center justify-between rounded-lg bg-white px-3 py-2 border">
-              <span><img src="../mpuza dashboard/icons/uis--favorite.svg" alt="" srcset="" class="h-6 w-6"></span>
-              <span class="text-slate-700">Saved favourite offers</span>
-              <span class="font-bold text-sky-600">8</span>
-            </div>
-          </div>
-
-          <!-- company page -->
-          <div class="border-t px-4 py-4">
-            <div class="font-semibold text-slate-900 mb-2">Company Page Info</div>
-            <button class="w-full rounded-lg bg-white border px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">
-              + Create company page
-            </button>
-
-            <div class="mt-3 rounded-lg bg-white border p-3">
-              <div class="flex items-center gap-2">
-<div class="flex flex-col items-start gap-2 flex-shrink-0">
-
-  <!-- Cover Image -->
-  <div>
-    <img src="../mpuza dashboard/icons/kigali.jpg"
-         class="h-20 w-60 object-cover rounded-md"
-         alt="">
-  </div>
-
-  <!-- Logo -->
-  <div class="h-10 w-10 rounded bg-slate-200 overflow-hidden mt-14 ml-2 absolute">
-    <img class="h-full w-full object-cover "
-         src="../mpuza dashboard/icons/airtel.png"
-         alt="">
-  </div>
-
-  <!-- Text -->
-  <div class="mt-3">
-    <div class="font-semibold text-slate-900 text-sm ">
-      Airtel
-    </div>
-    <div class="text-xs text-slate-600">
-      Telecommunication
-    </div>
-  </div>
-
-</div>
-
-                
+        <div class="bg-white border rounded-md overflow-hidden">
+          <div class="p-2 sm:p-4 border-b">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex gap-2 sm:gap-3 min-w-0 flex-1">
+                <img class="h-8 sm:h-10 w-8 sm:w-10 object-contain flex-shrink-0" src="icons/airtel.png" alt="">
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">Airtel Rwanda</div>
+                  <div class="text-xs font-semibold text-slate-700 line-clamp-1">Network & System Administrator (Full-Time)</div>
+                  <div class="text-xs text-slate-500">Telecommunication</div>
+                </div>
               </div>
 
-              <div class="mt-3 space-y-2 text-xs">
-                <div class="flex justify-between"><span class="text-slate-600">Page visitors today</span><b class="text-sky-600">99</b></div>
-                <div class="flex justify-between"><span class="text-slate-600">Page followers today</span><b class="text-sky-600">47</b></div>
-                <div class="flex justify-between"><span class="text-slate-600">Applications who interest</span><b class="text-sky-600">87</b></div>
+              <div class="flex gap-1 sm:gap-2 flex-shrink-0">
+                <button class="h-7 sm:h-8 w-7 sm:w-8 rounded-md border bg-slate-50 text-slate-600 hover:bg-slate-100 transition">☆</button>
+                <button class="h-7 sm:h-8 w-7 sm:w-8 rounded-md border bg-slate-50 text-slate-600 hover:bg-slate-100 transition">✕</button>
               </div>
             </div>
 
-            <div class="mt-4">
-              <div class="font-semibold text-slate-900 mb-2">Professional Group</div>
-              <button class="w-full rounded-lg bg-white border px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">
-                + Create new group
-              </button>
+            <div class="mt-3 sm:mt-4 grid grid-cols-3 gap-1 sm:gap-2 text-center text-xs">
+              <div class="rounded-md p-1 sm:p-2">
+                <div class="text-sm sm:text-base font-bold text-red-500">04</div>
+                <div class="text-[9px] sm:text-[10px] text-slate-500">Days</div>
+              </div>
+              <div class="rounded-md p-1 sm:p-2">
+                <div class="text-sm sm:text-base font-bold text-red-500">08</div>
+                <div class="text-[9px] sm:text-[10px] text-slate-500">Hours</div>
+              </div>
+              <div class="rounded-md p-1 sm:p-2">
+                <div class="text-sm sm:text-base font-bold text-red-500">44</div>
+                <div class="text-[9px] sm:text-[10px] text-slate-500">Minutes</div>
+              </div>
             </div>
+          </div>
+
+          <div class="p-2 sm:p-3 text-xs sm:text-sm text-slate-700 space-y-2 max-h-96 overflow-y-auto">
+            <div>
+              <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-4">Job Description</h4>
+              <p class="text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4 mt-1">
+                This job will be based in Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              </p>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-4">Number of Positions</h4>
+              <ul class="mt-1 space-y-1">
+                <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
+        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
+                  <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-4">Direct Supervisor</h4>
+              <ul class="mt-1 space-y-1">
+                <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
+        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
+                  <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-4">Duties and Responsibilities</h4>
+              <ul class="mt-1 space-y-1">
+                <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
+                  <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
+                  <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
+                </li>
+                <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
+                  <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
+                  <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-4">Qualifications</h4>
+              <ul class="mt-1 space-y-1">
+                <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
+        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
+                  <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
+                </li>
+                <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
+        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
+                  <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-4">Experience</h4>
+              <ul class="mt-1 space-y-1">
+                <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
+        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
+                  <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-900 text-xs sm:text-sm leading-4">Certificate</h4>
+              <ul class="mt-1 space-y-1">
+                <li class="flex items-start gap-2 text-[10px] sm:text-[11px] text-slate-600 leading-3 sm:leading-4">
+        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
+                  <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
+                </li>
+              </ul>
+            </div>
+
           </div>
         </div>
       </aside>
 
-      <!-- MIDDLE CONTENT -->
-      <section class="lg:col-span-6 space-y-4">
-
-       <!-- Home header -->
-<div class="bg-white border rounded-md px-3 py-2 flex items-center justify-between">
-  <div class="font-bold text-slate-900 text-sm">Home</div>
-  <button class="text-slate-500 hover:text-slate-700 text-sm">☆</button>
-</div>
-
-<!-- Post box (exact style like screenshot) -->
-<div class="bg-white border rounded-md overflow-hidden">
-
-  <!-- row 1: avatar + text -->
-  <div class="flex items-center gap-3 px-3 py-3">
-    <img class="h-9 w-9 rounded-full object-cover"
-         src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=200&auto=format&fit=crop"
-         alt="">
-                <input class="w-full rounded-lg border px-3 py-2 text-sm outline-none focus:border-sky-400"
-                placeholder="I have a job, I can post to support jobless!" />
-  </div>
-
-  <!-- row 2: left followers + right controls -->
-  <div class="flex items-center justify-between px-3 pb-3">
-
-    <!-- left -->
-    <div class="flex items-center gap-2 text-xs text-[rgb(7,126,173)] font-semibold">
-      <span>🌍</span>
-      <select class="bg-transparent outline-none cursor-pointer">
-        <option>Your Followers</option>
-      </select>
     </div>
-
-    <!-- right -->
-    <div class="flex items-center gap-3">
-      <span><img src="../mpuza dashboard/icons/flat-color-icons--info.svg" alt="" srcset="" class="h-4 w-"></span>
-      <select class="bg-transparent text-xs font-semibold text-[rgb(7,126,173)] outline-none cursor-pointer">
-        <option>US$ 99.99</option>
-      </select>
-
-      <button
-        class="h-7 px-6 rounded-full bg-[rgb(56,162,204)] text-white text-xs font-semibold
-               hover:bg-[rgb(163,55,6)]">
-        Post
-      </button>
-
-      <span class="text-xs font-semibold text-[rgb(7,126,173)]">
-        16,000 Jobless
-      </span>
-    </div>
-
-  </div>
-</div>
-
-<!-- Job cards row (3 cards like screenshot) -->
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-
-  <!-- card -->
-  <div class="bg-white border rounded-md p-3 text-center ">
-    <img class="mx-auto h-20 w-20 object-contain"
-         src="../mpuza dashboard/icons/airtel.png"
-         alt="">
-    <div class="mt-1 text-[11px] font-semibold text-slate-900 flex justify-center">Airtel Rwanda <div class="verify"> <img class="mx-auto h-5 w-5 object-contain"
-         src="../mpuza dashboard/icons/blue-badge-of-account-instagram-verified-icon-701751695136692pz73igosqx.png"
-         alt=""></div></div>
-    <div class="mt-2 text-[10px] font-semibold text-slate-700">Network & System Administrator</div>
-    <div class="text-[9px] text-slate-500">Bachelor Degree in Software Engineering</div>
-    <button class="mt-2 w-full rounded-md bg-[rgb(56,162,204)] py-2 text-[10px] font-semibold text-white hover:bg-[rgb(163,55,6)]">
-      Urgent Hiring !
-    </button>
-  </div>
-
-  <div class="bg-white border rounded-md p-3 text-center">
-    <img class="mx-auto h-24 w-24 object-contain"
-         src="../mpuza dashboard/icons/eagle.webp"
-         alt="">
-    <div class="mt-1 text-[11px] font-semibold text-slate-900 flex justify-center ">Twapela <div class="verify"> <img class="mx-auto h-5 w-5 object-contain"
-         src="../mpuza dashboard/icons/blue-badge-of-account-instagram-verified-icon-701751695136692pz73igosqx.png"
-         alt=""></div></div>
-    <div class="mt-2 text-[10px] font-semibold text-slate-700">Machine Learning Engineer</div>
-    <div class="text-[9px] text-slate-500">Bachelor Degree in Data Science</div>
-    <button class="mt-2 w-full rounded-md bg-[rgb(56,162,204)] py-2 text-[10px] font-semibold text-white hover:bg-[rgb(163,55,6)]">
-      Urgent Hiring !
-    </button>
-  </div>
-
-  <div class="bg-white border rounded-md p-3 text-center">
-    <img class="mx-auto h-24 w-24 object-contain"
-         src="../mpuza dashboard/icons/mpuza.png"
-         alt="">
-    <div class="mt-1 text-[11px] font-semibold text-slate-900 flex justify-center">Mpuza, Inc <div class="verify"> <img class="mx-auto h-5 w-5 object-contain"
-         src="../mpuza dashboard/icons/blue-badge-of-account-instagram-verified-icon-701751695136692pz73igosqx.png"
-         alt=""></div></div>
-    <div class="mt-2 text-[10px] font-semibold text-slate-700">Front-end Developer</div>
-    <div class="text-[9px] text-slate-500">Bachelor Degree in Software Engineering</div>
-    <button class="mt-2 w-full rounded-md bg-[rgb(56,162,204)] py-2 text-[10px] font-semibold text-white hover:bg-[rgb(163,55,6)]">
-      Urgent Hiring !
-    </button>
-  </div>
-
-</div>
-
-<!-- Feed post (exact layout: left bullets + right timer + bottom actions) -->
-<article class="bg-white border rounded-md">
-
-  <!-- top bar -->
-  <div class="flex items-center justify-between px-3 py-2">
-    <div class="flex items-center gap-2">
-       <div class="h-4 w-32 rounded-md bg-[rgb(56,162,204)]"></div>
-    </div>
-    <button class="text-xs text-slate-600 hover:text-slate-800 flex gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><g fill="none"><path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"/><path fill="#28a1d1" d="M16 14a5 5 0 0 1 5 5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a5 5 0 0 1 5-5zm5.414-4.919a1 1 0 0 1 1.498 1.32l-.084.095L20 13.324a1 1 0 0 1-1.32.083l-.094-.083l-1.414-1.414a1 1 0 0 1 1.32-1.498l.094.084l.707.707zM12 2a5 5 0 1 1 0 10a5 5 0 0 1 0-10" stroke-width="0.5" stroke="#000"/></g></svg>Follow</button>
-  </div>
-
-  <!-- content row -->
-  <div class="grid grid-cols-2 px-3 pb-2">
-    <!-- left bullets -->
-    <div class="space-y-2 text-[11px] text-slate-700 ml-8">
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>3 Vacant Positions</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>1 Year of Experience</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Bachelor Degree</span>
-      </div>
-    </div>
-
-    <!-- right timer -->
-    <div class="text-right">
-      <div class="flex justify-end gap-4 text-[11px] font-bold text-red-500">
-        <span>04</span><span>08</span><span>44</span>
-      </div>
-      <div class="flex justify-end gap-4 text-[10px] text-slate-500">
-        <span>Days</span><span>Hours</span><span>Minutes</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- actions row -->
-  <div class="border-t px-3 py-2 flex items-center justify-center gap-6 text-[11px] text-slate-600">
-    <button class="hover:text-slate-800">❤ Like</button>
-    <button class="hover:text-slate-800">💬 Comment</button>
-    <button class="hover:text-slate-800">⤴ Share</button>
-    <button class="hover:text-slate-800">☆ Favourite</button>
-  </div>
-</article>
-
-
-<article class="bg-white border rounded-md">
-
-  <!-- top bar -->
-  <div class="flex items-center justify-between px-3 py-2">
-    <div class="flex items-center gap-2">
-      <div class="h-7 w-7 rounded-full bg-slate-200"><img src="../mpuza dashboard/icons/One-Acre-Fund.png" alt="" srcset=""></div>
-      <div class="text-xs font-semibold text-slate-900 flex justify-center">One Acre Fund <div class="verify"> <img class="mx-auto h-5 w-5 object-contain"
-         src="../mpuza dashboard/icons/blue-badge-of-account-instagram-verified-icon-701751695136692pz73igosqx.png"
-         alt=""></div></div>
-    </div>
-    <button class="text-xs text-slate-600 hover:text-slate-800 flex gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><g fill="none"><path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"/><path fill="#28a1d1" d="M16 14a5 5 0 0 1 5 5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a5 5 0 0 1 5-5zm5.414-4.919a1 1 0 0 1 1.498 1.32l-.084.095L20 13.324a1 1 0 0 1-1.32.083l-.094-.083l-1.414-1.414a1 1 0 0 1 1.32-1.498l.094.084l.707.707zM12 2a5 5 0 1 1 0 10a5 5 0 0 1 0-10" stroke-width="0.5" stroke="#000"/></g></svg>Follow</button>
-  </div>
-
-  <!-- content row -->
-  <div class="grid grid-cols-2 px-3 pb-2">
-    <!-- left bullets -->
-    <div class="space-y-2 text-[11px] text-slate-700">
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>3 Vacant Positions</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>1 Year of Experience</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Bachelor Degree</span>
-      </div>
-    </div>
-
-    <!-- right timer -->
-    <div class="text-right">
-      <div class="flex justify-end gap-4 text-[11px] font-bold text-red-500">
-        <span>04</span><span>08</span><span>44</span>
-      </div>
-      <div class="flex justify-end gap-4 text-[10px] text-slate-500">
-        <span>Days</span><span>Hours</span><span>Minutes</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- actions row -->
-  <div class="border-t px-3 py-2 flex items-center justify-center gap-6 text-[11px] text-slate-600">
-    <button class="hover:text-slate-800">❤ Like</button>
-    <button class="hover:text-slate-800">💬 Comment</button>
-    <button class="hover:text-slate-800">⤴ Share</button>
-    <button class="hover:text-slate-800">☆ Favourite</button>
-  </div>
-</article>
-      </section>
-
-    <!-- RIGHT PANEL -->
-<aside class="lg:col-span-3 space-y-4">
-
-  <!-- TOP CARDS (Profile + Favourite Jobs) -->
-  <div class="grid grid-cols-2 gap-3">
-
-    <!-- Profile card -->
-    <div class="bg-white border rounded-md p-3 flex flex-col items-center text-center">
-      <img class="h-22 w-20 rounded-full object-cover"
-        src="../mpuza dashboard/icons/aaaa.png" alt=""/>
-      <div class="mt-2 text-xs font-semibold text-slate-800">
-        The application has been created!
-      </div>
-      <div class="text-[10px] text-pink-500 mt-1">
-        We appreciate your honesty!
-      </div>
-    </div>
-
-    <!-- Favourite Jobs -->
-    <div class="bg-white border rounded-md overflow-hidden">
-      <div class="bg-sky-500 text-white text-xs font-semibold px-3 py-1">
-        ★ Favourite Jobs
-      </div>
-      <div class="p-3 text-[11px] text-slate-600">
-        Click on interested Job favourite icon to save it here to enable quick access !
-      </div>
-      <div class="px-3 pb-3">
-        <div class="rounded-md bg-slate-100 border h-16 flex items-center justify-center text-[10px] text-slate-400">
-          Preview area
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- MAIN JOB DETAILS CARD -->
-  <div class="bg-white border rounded-md overflow-hidden">
-
-    <!-- Header -->
-    <div class="p-4 border-b">
-
-      <div class="flex items-start justify-between">
-
-        <!-- Company Info -->
-        <div class="flex gap-3">
-          <img
-            class="h-10 w-10 object-contain"
-            src="../mpuza dashboard/icons/airtel.png"
-            alt=""
-          />
-          <div>
-            <div class="text-sm font-bold text-slate-900">
-              Airtel Rwanda
-            </div>
-            <div class="text-xs font-semibold text-slate-700">
-              Network & System Administrator (Full-Time)
-            </div>
-            <div class="text-xs text-slate-500">
-              Telecommunication
-            </div>
-          </div>
-        </div>
-
-        <!-- Star + Close -->
-        <div class="flex gap-2">
-          <button class="h-8 w-8 rounded-md border bg-slate-50 text-slate-600 hover:bg-slate-100">
-            ☆
-          </button>
-          <button class="h-8 w-8 rounded-md border bg-slate-50 text-slate-600 hover:bg-slate-100">
-            ✕
-          </button>
-        </div>
-
-      </div>
-
-      <!-- TIMER -->
-      <div class="mt-4 grid grid-cols-3 gap-2 text-center">
-        <div class="rounded-md  p-2">
-          <div class="text-sm font-bold text-red-500">04</div>
-          <div class="text-[10px] text-slate-500">Days</div>
-        </div>
-        <div class="rounded-md p-2">
-          <div class="text-sm font-bold text-red-500">08</div>
-          <div class="text-[10px] text-slate-500">Hours</div>
-        </div>
-        <div class="rounded-md  p-2">
-          <div class="text-sm font-bold text-red-500">44</div>
-          <div class="text-[10px] text-slate-500">Minutes</div>
-        </div>
-      </div>
-
-    </div>
-
-<!-- BODY (tight spacing like screenshot) -->
-<div class="p-2 text-sm text-slate-700 ">
-
-  <!-- Job Description -->
-  <div>
-    <h4 class="font-bold text-slate-900 text-sm leading-4">Job Description</h4>
-    <p class="text-[11px] text-slate-600 leading-4 mt-1">
-      This job will be based in Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-    </p>
-  </div>
-
-  <!-- Number of Positions -->
-  <div>
-    <h4 class="font-bold text-slate-900 text-sm leading-4">Number of Positons</h4>
-    <ul class="mt-1 space-y-1">
-      <li class="flex items-start gap-2 text-[11px] text-slate-600 leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-    </ul>
-  </div>
-
-  <!-- Direct Supervisor -->
-  <div>
-    <h4 class="font-bold text-slate-900 text-sm leading-4">Direct Supervisor</h4>
-    <ul class="mt-1 space-y-1">
-      <li class="flex items-start gap-2 text-[11px] text-slate-600 leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-    </ul>
-  </div>
-
-  <!-- Duties and Responsibilities -->
-  <div>
-    <h4 class="font-bold text-slate-900 text-sm leading-4">Duties and Responsibilities</h4>
-    <ul class="mt-1 space-y-1">
-      <li class="flex items-start gap-2 text-[11px] text-slate-600 leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-      <li class="flex items-start gap-2 text-[11px] text-slate-600 leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-      <!-- <li class="flex items-start gap-2 text-[11px] text-slate-600 leading-4">
-        <span class="mt-[3px] h-3 w-3 rounded-full border border-slate-500 flex-shrink-0"></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li> -->
-    </ul>
-  </div>
-
-  <!-- Qualifications -->
-  <div>
-    <h4 class="font-bold text-slate-900 text-sm leading-4">Qualifications</h4>
-    <ul class="mt-1 space-y-1">
-      <li class="flex items-start gap-2 text-[11px] text-slate-600 leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-      <li class="flex items-start gap-2 text-[11px] text-slate-600 leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-    </ul>
-  </div>
-
-  <!-- Experience -->
-  <div>
-    <h4 class="font-bold text-slate-900 text-sm leading-4">Experience</h4>
-    <ul class="mt-1 space-y-1">
-      <li class="flex items-start gap-2 text-[11px] text-slate-600 leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-    </ul>
-  </div>
-
-  <!-- Certificate -->
-  <div>
-    <h4 class="font-bold text-slate-900 text-sm leading-4">Certificate</h4>
-    <ul class="mt-1 space-y-1">
-      <li class="flex items-start gap-2 text-[11px] text-slate-600 leading-4">
-        <span class="h-3 w-3 rounded-full border border-slate-400 inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 15 15" class="-ml-[6px] -mt-[6px]"><path fill="#000" d="M7.5 5.125a2.375 2.375 0 1 1 0 4.75a2.375 2.375 0 0 1 0-4.75" stroke-width="0.5" stroke="#000"/></svg></span>
-        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
-      </li>
-    </ul>
-  </div>
-
-</div>
-
-
-  </div>
-
-</aside>
-
   </main>
+
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener("click", () => {
+        mobileMenu.classList.toggle("active");
+        const isOpen = mobileMenu.classList.contains("active");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      // Close menu when clicking a link
+      mobileMenu.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", () => mobileMenu.classList.remove("active"));
+      });
+
+      // Close menu when clicking outside
+      document.addEventListener("click", (e) => {
+        const clickedToggle = e.target.closest("#menu-toggle");
+        const clickedMenu = e.target.closest("#mobile-menu");
+        if (!clickedToggle && !clickedMenu) mobileMenu.classList.remove("active");
+      });
+
+      // Close menu when resizing to desktop
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 1024) mobileMenu.classList.remove("active"); // lg
+      });
+    }
+  </script>
+
 </body>
 </html>
