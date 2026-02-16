@@ -1,74 +1,28 @@
-# Mpuz Home Dashboard UI (HTML & CSS)
+# Mpuza Dashboard
 
-## 📌 Project Description
-This project is a Home Page Dashboard UI recreated from a provided UI/UX mockup using HTML and CSS only.
+This is a dashboard UI project for the Mpuza platform. It's basically a mockup of what a professional networking/learning platform might look like. Built with HTML and Tailwind CSS.
 
-The goal of this assignment is to practice converting a visual design into real code while focusing on:
-- Page structure
-- Layout
-- Spacing
-- Typography
-- Visual similarity to the mockup
+## What's included
 
-No JavaScript or backend logic is used in this project.
+The main features are:
+- A top navigation bar with the Mpuza branding
+- Menu items for My Network, Courses, Notifications, and Job Alerts with notification badges
+- A search bar for finding things on the platform
+- User profile section where you can select your account and switch between views
+- A "Become Refresher" button as a call-to-action
+- Responsive design that works on mobile, tablet, and desktop
 
----
+I used Tailwind CSS from CDN to speed things up rather than writing custom CSS. The color scheme is mostly browns (rgb(163,55,6) for the main bar) with teal/blue accents (rgb(7,126,173)) for the interactive elements.
 
-## 🎯 Objective
-To learn how to translate a UI/UX mockup into a real web page using:
-- HTML for structure
-- CSS for styling
+## Project files
 
-Exact pixel perfection is not required, but the layout and design closely follow the provided mockup.
+- `index.html` - the main dashboard page
+- `icons/` - folder with SVG icons for the navigation menu
+- `README.md` - this file
 
----
+## How to use it
 
-## 🛠️ Technologies Used
-- HTML5
-- CSS3
+Just open the `index.html` file in your browser. No server needed, no build steps. Everything loads from the browser since Tailwind is being pulled from CDN.
 
----
-
-## 📁 Project Structure
-project-folder/
-│── index.html
-│── style.css
-│── README.md
-│── images/   (optional – for avatars, logos, illustrations)
-
----
-
-## 🖥️ Features Implemented
-- Top navigation bar
-- Left sidebar with profile and statistics
-- Center feed section with posts and job cards
-- Right panel with job details
-- Favourite jobs section
-- Clean and structured layout using CSS Grid and Flexbox
-
----
-
-## 🚀 How to Run the Project
-1. Download or clone this repository
-2. Open the project folder
-3. Open index.html in any web browser (Chrome, Edge, Firefox)
-
-No server or extra setup is required.
-
----
-
-## 📤 Submission Instructions
-1. Create a GitHub repository
-2. Upload all project files
-3. Invite the instructor using this email:
-   ydiasniyonshuti@yahoo.fr
-
----
-
-## 👤 Author
+## Author
 NSHIZIRUNGU Paul
-
----
-
-## 📄 License
-This project is created for educational purposes only.
